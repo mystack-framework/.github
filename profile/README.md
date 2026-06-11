@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="icon.png" alt="MyStack Framework Icon" width="150" />
+  <img src="https://avatars.githubusercontent.com/u/292524997?s=96" alt="MyStack Framework Icon" width="150" />
   <h1>🚀 MyStack Framework</h1>
   <p><b>The Ultimate, Auto-Healing, Zero-Dependency PHP Ecosystem</b></p>
 </div>
