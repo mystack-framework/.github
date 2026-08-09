@@ -1,104 +1,92 @@
 <div align="center">
-  <img src="https://avatars.githubusercontent.com/u/292524997?s=96" alt="MyStack Framework Icon" width="150" />
-  <h1>🚀 MyStack Framework</h1>
-  <p><b>The Ultimate, Auto-Healing, Zero-Dependency PHP Ecosystem</b></p>
+  <a href="https://mystack-framework.github.io">
+    <img src="https://mystack-framework.github.io/assets/og-mystack.png" alt="MyStack — One stack. Complete applications." width="900">
+  </a>
+
+  <br><br>
+
+  [![Website](https://img.shields.io/badge/Website-Explore_MyStack-22d3ee?style=for-the-badge&logo=googlechrome&logoColor=07111f)](https://mystack-framework.github.io)
+  [![Framework](https://img.shields.io/badge/Framework-Source-3b82f6?style=for-the-badge&logo=github&logoColor=white)](https://github.com/mystack-framework/mystack)
+  [![Extension](https://img.shields.io/badge/VS_Code-Extension-a78bfa?style=for-the-badge&logo=visualstudiocode&logoColor=white)](https://github.com/mystack-framework/mystack-extension)
+
+  **A cohesive, zero-Composer PHP application framework with its own browser runtime, UI system, security layer, developer CLI and source-aware editor companion.**
+
+  [বাংলা পরিচিতি](README_BN.md)
 </div>
 
-## 🌟 Introduction
-Welcome to **MyStack**, the next-generation, incredibly fast, and self-sustaining PHP framework. Designed to break boundaries, MyStack entirely removes the complexities of traditional frameworks like Laravel, Symfony, or CodeIgniter. It offers a monolithic, single-class driven, zero-dependency architecture.
+## One ecosystem, three official surfaces
 
-Why is it the best?
-- **Zero Dependencies:** No Composer bloat, no `vendor` folder chaos. Everything is native.
-- **Blazing Fast:** Direct execution and optimized routing with zero overhead.
-- **Auto-Healing CLI:** Integrated `mystack doctor` to instantly fix code structure, missing tags, BOM issues, and more.
-- **All-in-One Powerhouse:** Built-in ORM, Routing, UI Components, Payment Gateways, HTML Builder, Utility CSS Generator, and Natural Language JS logic—all accessible directly.
+### MyStack Framework
 
-MyStack is perfect for everything: from rapid prototyping and small startups to high-performance enterprise APIs, e-commerce platforms, and real-time SaaS applications.
+[MyStack](https://github.com/mystack-framework/mystack) combines routing, guards, APIs, prepared database access, atomic local state, sessions, UI composition, utility CSS, a self-contained PHJS browser runtime, identity, encryption, payments, couriers, notifications, AI bridges and observability.
 
----
+- **Portable:** designed for a domain root, subdomain or nested hosting folder.
+- **Self-contained:** no required Composer, React, Vue, Alpine or HTMX runtime.
+- **Source verified:** public API documentation is derived from current `library/*.php` files.
+- **Operationally aware:** health/readiness probes, structured logs, trace IDs, metrics, alerts, audit and smoke testing.
+- **Versionless:** follows the rolling official `main` branch; no fixed framework version is published.
 
-## 🛠️ Core Libraries (The Heart of MyStack)
+```php
+<?php
+require_once 'library/library.php';
 
-MyStack operates on uniquely powerful, globally accessible classes located in the `library/` folder.
+PHDE::debug(false);
+PHRO::guard();
+PHRO::key('replace-with-a-long-secret', false);
 
-### 1. `PHRO` (Routing Engine)
-- **What it does:** The traffic controller of your application.
-- **Features:** Supports RESTful verbs, regex constraints, rate limiting, IP blocking, Bot detection, and instant middleware injection.
-- **Example:**
-  ```php
-  PHRO::get('/user/{id}', [UserController::class, 'show'])->where(['id' => '[0-9]+']);
-  ```
+PHRO::get('/', fn () => PHUI::page('landing'));
+PHRO::listen();
+```
 
-### 2. `PHDB` (Database ORM)
-- **What it does:** A highly secure, fluid wrapper around `mysqli` with prepared statements.
-- **Features:** No complex migrations needed (uses MyStack's custom table creation logic). Supports joins, transactions, caching, and dynamic query building.
-- **Example:**
-  ```php
-  $user = PHDB::table('users')->where('status', 'active')->first();
-  ```
+### MyStack Framework Helper
 
-### 3. `PHUI` (User Interface Engine)
-- **What it does:** Replaces Twig/Blade with a direct PHP-driven component system.
-- **Features:** Over 7000+ responsive UI components. Parses multi-dimensional nested arrays. Automatically connects with `PHCS` for theme switching. Never uses the word 'readymade' in conventions.
-- **Example:**
-  ```php
-  echo PHUI::HeroSection(['title' => 'Welcome', 'subtitle' => 'Build Faster']);
-  ```
+The official [MyStack VS Code extension](https://github.com/mystack-framework/mystack-extension) provides source-derived PHP stubs, thousands of framework snippets, command discovery, diagnostics and explicit MyStack CLI actions.
 
-### 4. `PHML` (HTML Builder)
-- **What it does:** An object-oriented way to generate complex HTML DOM trees directly in PHP without messy string concatenations.
-- **Features:** Chainable methods, automatic attribute handling, dynamic inner structures.
+- Works on Windows, macOS and Linux through the project CLI.
+- Respects VS Code workspace trust.
+- Guards generated paths against traversal.
+- Performs no automatic framework command, telemetry or hidden network activity.
+- Keeps editor intelligence aligned with current framework source.
 
-### 5. `PHVD` (Validation Engine)
-- **What it does:** Bulletproof security for incoming data.
-- **Features:** Contains standard checks (email, max, min, numeric) and extreme security filters like `safe` (prevents SQLi, XSS, Path Traversal, Null Bytes), `active`, `expire`, `age`, and custom regex patterns.
-- **Example:**
-  ```php
-  $errors = PHVD::check(['username' => 'required|safe']);
-  ```
+### Official website and documentation
 
-### 6. `PHCS` (On-the-Fly CSS Generator)
-- **What it does:** Similar to Tailwind CSS but completely native. No Node.js build steps needed!
-- **Features:** Reads your classes on runtime and dynamically injects exactly the CSS you need into `library/PHCS.php`.
+The complete public portal is now available at **[mystack-framework.github.io](https://mystack-framework.github.io)**.
 
-### 7. `PHPA` (Payment Gateway Integration)
-- **What it does:** Seamless and extensible payment processing.
-- **Features:** Can dynamically inject or override payment logic via Closure functions using the `setLogic()` method without modifying core code.
+It includes the premium framework overview, searchable library catalog, source-generated API documentation, machine-readable API JSON, `llms.txt` and `llms-full.txt` for AI systems.
 
-### 8. `PHAI` (AI Engine & MCP Server)
-- **What it does:** Brings the power of Artificial Intelligence directly into your PHP application context.
+> [Reveal the full MyStack experience →](https://mystack-framework.github.io)
 
----
+## Framework map
 
-## ⚡ JavaScript Core (Hybrid PHP-JS Bridge)
+| Area | Libraries and tools |
+| --- | --- |
+| Routing, security and APIs | `PHRO`, `PHAP`, `PHRQ`, `PHVD` |
+| Data, state and sessions | `PHDB`, `PHLS`, `PHSE`, `PHCO` |
+| UI and browser runtime | `PHUI`, `PHML`, `PHCS`, `PHJS`, `PHJC` |
+| Identity and cryptography | `PHAU`, `PHTP`, `PHED`, `PHJT` |
+| Integrations and realtime | `PHEM`, `PHEV`, `PHPA`, `PHFY`, `PHTR` |
+| Media, AI and utilities | `PHOP`, `PHQR`, `PHAI`, `PHTM`, `PHOB` |
+| Operations | `PHDE`, `PHMO`, `PHCD`, `mystack` CLI |
 
-The frontend synchronization is maintained flawlessly with built-in JS assets.
+## Developer workflow
 
-### 1. `src/js/phjs` (`PHJS.js` / `PHJS.php`)
-- **What it does:** The primary heartbeat of MyStack's frontend logic.
-- **Features:** Evaluates NLP (Natural Language Processing) syntax dynamically parsed via `tjs('...')`. Connects UI component triggers with server-side responses instantly.
+```text
+php mystack doctor
+php mystack audit
+php mystack smoke
+php mystack docs:check
+php mystack update --check
+```
 
-### 2. `src/js/ws` (`ws.js`)
-- **What it does:** Real-time WebSockets integration handling instant messaging, live notifications, and real-time data streaming perfectly aligned with `PHRO`.
+`php mystack` is the universal fallback. Direct `mystack` execution is also supported through the provided cross-platform launchers or the opt-in user shim.
 
----
+## Community
 
-## 🏆 Why MyStack is at the Top?
-1. **Unmatched Developer Experience:** The ultimate VS Code Extension (`mystack-extension`) provides God-mode autocompletion for all classes, 7000+ UI components, Tailwind-like utility classes, and custom NLP syntaxes.
-2. **Infinite Scalability:** Eliminates the "framework overhead" completely. It runs closer to bare-metal PHP than anything else.
-3. **Security First:** Built-in SQLi/XSS prevention in `PHVD`, robust bot-banning algorithms in `PHRO`.
-4. **No Build Tools:** Forget Webpack, Vite, or Node modules. `PHCS` generates CSS, and PHP serves the JS. Just write code and hit refresh!
+- Read the [documentation](https://mystack-framework.github.io/docs/).
+- Ask for help through the repository's issues or discussions after checking [support guidance](../SUPPORT.md).
+- Report security concerns according to the [security policy](../SECURITY.md); never publish secrets or exploit details in a public issue.
+- Review [contribution](../CONTRIBUTING.md) and [governance](../GOVERNANCE.md) before proposing framework changes.
 
----
-
-## 🛠️ Installation & Usage
-1. Clone or extract the project.
-2. Place frontend views directly inside the `./component` directory.
-3. Place Controllers, Models, and Middlewares directly inside the `./app` directory.
-4. Run `php mystack doctor` to ensure the structure is perfectly healthy.
-5. Code effortlessly using the powerful VS Code extension.
-
----
 <div align="center">
-  <p>Built with ❤️ for speed and simplicity. <b>MyStack makes coding an art again.</b></p>
+  <sub>Created and maintained by <strong>Sakibur Rahman (sakibweb)</strong> · Apache License 2.0</sub>
 </div>

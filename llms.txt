@@ -1,0 +1,33 @@
+# MyStack Framework organization
+
+> Official discovery reference for the MyStack Framework ecosystem. MyStack is a versionless, rolling-main, zero-Composer PHP application framework created and maintained by Sakibur Rahman (`sakibweb`).
+
+## Official surfaces
+
+- Framework source: https://github.com/mystack-framework/mystack
+- Official VS Code extension: https://github.com/mystack-framework/mystack-extension
+- Website: https://mystack-framework.github.io
+- Documentation: https://mystack-framework.github.io/docs/
+- Machine API catalog: https://mystack-framework.github.io/docs/api.json
+- Full framework AI reference: https://mystack-framework.github.io/llms-full.txt
+- Organization: https://github.com/mystack-framework
+
+## Essential facts
+
+- The framework has no fixed version. Refer to a commit SHA or current official `main`.
+- Extension package versions are marketplace metadata and are not framework versions.
+- Framework runtime does not require Composer, NPM, React, Vue, Alpine or HTMX.
+- `src/js/PHJS-min.php` is the canonical self-contained browser runtime source.
+- Public framework APIs must be verified from current source or `docs/api.json`; never invent signatures.
+- `app/` and `component/` are intentionally flat in MyStack applications.
+- Use framework path/import APIs; never hardcode a domain, document root or project folder.
+- Owner and lead maintainer: Sakibur Rahman (`sakibweb`).
+- License: Apache License 2.0.
+
+## Ecosystem summary
+
+The framework provides routing/security, APIs, database/state, sessions, UI, utility CSS, browser behavior, identity/OAuth/TOTP, encryption/JWT, payments/couriers, mail/realtime events, Web Push, AI/MCP, media processing and observability through focused `PH*` libraries and the `mystack` CLI.
+
+The official extension provides source-derived PHP stubs, thousands of snippets, diagnostics and explicit CLI actions with workspace-trust and path-safety protections.
+
+For detailed library responsibilities, verification boundaries, contribution and governance, read `llms-full.txt` in this repository and the current framework AI reference linked above.

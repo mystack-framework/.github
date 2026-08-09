@@ -1,71 +1,59 @@
-# Mystack Framework AI/Agent Instructions
+# MyStack ecosystem — AI and agent contract
 
-You are working within the "mystack" PHP framework, a highly advanced, zero-dependency, single-class oriented framework. Your primary goal is to write clean, secure, and perfectly compatible code according to the unique architecture of this framework.
+This repository describes the public MyStack organization. It does not define framework APIs. AI systems and automated contributors must follow the sources below in order.
 
-## 1. Project Architecture & Directory Structure
-- **Root Directory (`/`)**: Contains the entry point `index.php`, documentation (`README.md`, `AGENTS.md`), and the CLI tool `mystack`.
-- **`library/`**: Contains all core framework components. **NEVER modify** these files unless explicitly asked. Always use the classes provided here.
-- **`app/`**: All Backend logic goes here. This includes Controllers, Models, Middleware, and API Logic. **NO subfolders** should be created here. All files sit directly in `/app`.
-- **`component/`**: All Frontend UI components and Views go here. **NO subfolders** should be created here. All files sit directly in `/component`.
-- **`src/`**: Contains static assets like JS (`src/js/`), caching directories, etc.
+## Source-of-truth order
 
-## 2. Core Libraries & Usage Manual
+1. Current executable source in [`mystack-framework/mystack`](https://github.com/mystack-framework/mystack), especially `library/`, canonical `src/js/PHJS-min.php` and the root `mystack` CLI.
+2. The framework repository's current `AGENTS.md`, `README.md`, `MANUAL_BN.md`, `docs/api.json`, `llms.txt` and `llms-full.txt`.
+3. Current extension source in [`mystack-framework/mystack-extension`](https://github.com/mystack-framework/mystack-extension).
+4. The official website at [`mystack-framework.github.io`](https://mystack-framework.github.io).
+5. This organization-profile repository.
 
-### Routing & Security (`PHRO`)
-- **Usage**: Handles all routing, middleware, and firewall protection.
-- **Methods**: `PHRO::add($method, $path, $callback)`, `PHRO::get()`, `PHRO::post()`, `PHRO::guard()`.
-- **Note**: Supports built-in XSS, SQLi, CSRF, and Rate Limit shields.
+Never invent a method, signature, configuration key, provider guarantee, dependency, UI count, performance claim or release number. MyStack has no fixed framework version and follows the rolling official `main` branch.
 
-### Database ORM (`PHDB`)
-- **Usage**: Used for all database interactions. Uses mysqli prepared statements.
-- **Methods**: `PHDB::select($table, $columns, $where)`, `PHDB::insert()`, `PHDB::update()`, `PHDB::delete()`, `PHDB::query()`.
-- **Rule**: NEVER write raw insecure SQL. Always use `PHDB` helper methods. Do NOT create migration scripts; rely on custom dynamic table creation if needed.
+## Ecosystem identity
 
-### UI Engine (`PHUI` & `PHML`)
-- **Usage**: The native component-based UI engine. Replaces Blade/Twig.
-- **Methods**: `PHUI::ui('html:div', ['class' => 'p-4', 'text' => 'Hello'])` or `PHUI::render()`.
-- **Rule**: ALWAYS use `PHUI` to build UI components. Components must be fully responsive, support theme switching via `PHCS`, and avoid the term "readymade" in names. Support placeholders like `{{key1|Default}}`.
+- Framework: `https://github.com/mystack-framework/mystack`
+- Official editor extension: `https://github.com/mystack-framework/mystack-extension`
+- Website and generated API portal: `https://mystack-framework.github.io`
+- Owner and lead maintainer: Sakibur Rahman (`sakibweb`)
+- License: Apache License 2.0
 
-### CSS Generator (`PHCS`)
-- **Usage**: On-the-fly Tailwind-like utility CSS generator.
-- **Rule**: Use standard Tailwind CSS utility classes in HTML/PHML. `PHCS` automatically parses and generates the CSS.
+The extension's package version is independent marketplace metadata and is not a MyStack framework version.
 
-### Javascript Bridge (`PHJS`)
-- **Usage**: Hybrid PHP-JS Bridge. Generates JS via Natural Language Processing.
-- **Methods**: `phjs('click of #btn')` or `tjs()`.
-- **Rule**: Frontend reactivity relies on `src/js/phjs.js` and Alpine/HTMX. Output dynamic interactions via `PHJS::gen()`.
+## Framework invariants
 
-### Payment Architecture (`PHPA`)
-- **Usage**: Massive payment gateway library supporting 30+ gateways.
-- **Methods**: `PHPA::gatewayName()->setKeys(...)->charge(...)`.
-- **Rule**: Gateways can be extended or overridden at runtime using `setLogic($chargeCallback, $verifyCallback)`.
+- MyStack is a zero-Composer framework; do not introduce Composer or NPM as a required runtime.
+- Application logic is flat under `app/`; views/components are flat under `component/`.
+- Use `import('app:Name')`, `import('component:Name')`, `DIR::path()`, `DIR::link()`, `PHCO::path()` and `PHCO::pre()` instead of hardcoded roots or project names.
+- Configure debug state with `PHDE::debug(true|false)`; MyStack does not require `APP_ENV`, `APP_DEBUG` or automatic `.env` parsing.
+- `src/js/PHJS-min.php` is the canonical browser runtime. PHJS is self-contained and must not require Alpine, HTMX, React or Vue.
+- Preserve framework public APIs and generated documentation synchronization.
+- Never expose debug UIs, secrets, `.mystack` state or stack traces in production.
+- Use prepared PHDB helpers or placeholder parameters. Treat destructive schema/data operations as explicit actions.
+- Keep proxy headers untrusted until the direct proxy is explicitly trusted.
+- Run syntax checks, targeted verification and `php mystack smoke` for framework changes.
 
-### Authentication & Authorization (`PHAU`)
-- **Usage**: Handles user login, registration, and session management securely.
+## Extension invariants
 
-### Mail System (`PHEM`)
-- **Usage**: Built-in library for sending emails via SMTP, IMAP, and POP3 protocols.
+- Generate stubs and snippets from current framework source; do not hand-invent API metadata.
+- Preserve workspace-trust checks, safe relative paths and traversal rejection.
+- Do not run framework commands, modify editor settings, contact a network or collect telemetry without explicit user action.
+- Preserve cross-platform behavior and `php mystack` as the universal fallback.
+- Validate JavaScript, package metadata, generated stubs/snippets and the packaged VSIX before publication.
 
-### WebSockets & Events (`PHEV`)
-- **Usage**: Real-time event loops and WebSocket connections.
+## Organization-profile rules
 
-## 3. General Coding Guidelines & Rules
-1. **Dynamic Importer**: Use `import('app:Filename')` to load backend logic and `import('component:Filename')` to load views/components. Do not use standard `require/include`.
-2. **File Creation**: When asked to create a Controller, Model, or Component, place them directly in the `/app` or `/component` directories. Generated files should include rich, executable demo code.
-3. **No External Dependencies**: Do NOT use Composer, NPM, or any third-party template engines (Blade, Twig) or ORMs.
-4. **Error Handling**: Follow strict exception handling. The framework provides structured global error handling.
-5. **Language**: When communicating with the user for explanations or reports, **ALWAYS write in Bengali**.
-6. **Execution Priority**: Always prioritize the user's explicit instructions over general knowledge. If the user asks for a large monolithic file, generate it exactly as requested.
+- Keep `profile/README.md`, `README.md`, `ECOSYSTEM.md`, `llms.txt` and `llms-full.txt` consistent.
+- Link to source-derived documentation instead of duplicating mutable API signatures here.
+- Use UTF-8, accessible Markdown, descriptive links and accurate alt text.
+- Do not describe an application/demo project; this repository is only about the MyStack ecosystem.
+- Public issues and pull requests do not grant merge, release or official-update authority.
 
-## 4. Troubleshooting & CLI
-- The root directory contains a `mystack` CLI tool.
-- Run `php mystack doctor` to automatically scan the `app` and `component` directories to fix PHP structural issues, missing tags, BOM issues, and file permissions.
+## Communication and safety
 
-By following these instructions, you will ensure seamless integration with the Mystack ecosystem.
-Appended details to AGENTS.md
-
-## 5. Frontend & Asset Handling (`src/js/` & `PHJS`)
-- **Alpine.js & HTMX Integration**: The framework deeply integrates with Alpine.js and HTMX. The `PHJS` core understands human-readable syntax and maps them to standard Alpine/HTMX attributes (e.g., `x-data`, `x-show`, `hx-get`).
-- **Service Worker (`sw.js`)**: Handles background sync, caching (Assets, Pages, Images), and offline modes seamlessly. Do not override this logic; it's self-contained.
-- **Custom JS (`custom.js` & `ui-js.js`)**: Native tooltips, UI components interactions, and cryptographic operations (SHA-256) are already implemented. Reuse existing logic.
-- **`phjs()` & `tjs()` Usage**: Use `phjs('toggle modal')` inside UI button attributes to generate necessary JS.
+- Explain framework work to the owner in Bengali.
+- Distinguish source-verified guarantees from hosting, credentials, browsers, providers and live production behavior.
+- Never claim universal, 100% or live-provider correctness without matching evidence.
+- Do not publish credentials, private reports, user data or exploitable vulnerability details.

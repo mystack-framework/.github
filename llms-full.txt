@@ -1,0 +1,158 @@
+# MyStack Framework ecosystem — extended AI reference
+
+## Identity and authority
+
+MyStack is an owner-led open-source PHP application framework ecosystem.
+
+- Owner and lead maintainer: Sakibur Rahman (`sakibweb`)
+- Organization: https://github.com/mystack-framework
+- Framework: https://github.com/mystack-framework/mystack
+- Official extension: https://github.com/mystack-framework/mystack-extension
+- Website: https://mystack-framework.github.io
+- License: Apache License 2.0
+
+The public may copy and modify the framework under its license, but unofficial forks must preserve attribution, identify modifications and must not claim original authorship or official status. Public contributions do not grant merge, release or official-update authority.
+
+## Source-of-truth policy
+
+When facts conflict, use:
+
+1. Current executable framework source in `library/`, canonical `src/js/PHJS-min.php` and the root `mystack` CLI.
+2. The framework repository's current `AGENTS.md` and source-generated `docs/api.json`.
+3. Current source in the official `mystack-extension` repository.
+4. The official website and generated AI references.
+5. Organization-profile documentation.
+
+Do not infer APIs from class names or old examples. Do not invent methods, parameters, configuration keys, provider guarantees, component counts, performance claims or release numbers.
+
+## Release model
+
+MyStack follows the rolling official `main` branch and has no fixed framework version. Identify reproducible states with commit SHA and file hashes. The VS Code extension must have an independent package version because editor marketplaces require it; that number is never the framework version.
+
+## Framework architecture
+
+MyStack is a zero-Composer PHP framework with a self-contained frontend runtime. Applications use:
+
+- root `index.php` for configuration, imports, routes and final `PHRO::listen()`;
+- flat `app/` for controllers, models, middleware, commands and backend logic;
+- flat `component/` for views and reusable UI;
+- `library/` for framework code;
+- `src/js/PHJS-min.php` as canonical browser runtime;
+- `src/cache/css`, `src/cache/js`, `src/cache/php` for named generated builds;
+- `.mystack/` for private local state and logs;
+- `mystack`/`mystack.cmd` for the cross-platform CLI.
+
+Portable path rules:
+
+- use `DIR::path()`, `DIR::link()`, `PHCO::path()` and `PHCO::pre()`;
+- use `import('app:Name')`, `import('component:Name')`, `import('js:file.js')` and `import('css:file.css')`;
+- never hardcode `/projects/name`, a domain, hosting root or document root;
+- the application should work at root, subdomain or nested folder.
+
+## Framework library catalog
+
+- DIR / Importer: portable path, URL, content and import resolution.
+- PHDE: debug state, error handling, memory limits and debug API Bar.
+- PHRO: routing, metadata, middleware, CSRF, guard, WAF, proxy/IP logic, tracking, sitemap/robots/manifest and asset routes.
+- PHOB: browser/device capability and identity helpers.
+- PHEV: WebSocket, SSE, StreamUI, events and broadcasts.
+- PHEM: native SMTP, IMAP and POP3 mail.
+- PHML: markup DSL, layouts, partials, blocks and composition.
+- PHCS: PHP-native utility CSS processing and build engine.
+- PHJS: PHP-to-JavaScript DSL, declarative HTML actions, requests and self-contained browser runtime.
+- PHJC: view/page composition, slots, assets, metadata and component cache.
+- PHCO: secure project-scoped cookies, base path and prefix.
+- PHSE: secure session lifecycle and expiring values.
+- PHLS: SQLite local state, counters, TTL, tags, recovery, locking and rate-limit data.
+- PHDB: prepared database access, CRUD, analytics, transactions, streaming and schema synchronization.
+- PHRQ: server/browser HTTP, CORS/CSP, status, streaming, file output and Live Map.
+- PHQR: memory-safe QR data-URI generation.
+- PHED: authenticated encryption and key management.
+- PHTP: OTP/TOTP, enrollment, replay prevention and recovery.
+- PHTM: timezone, parsing, modification and formatting.
+- PHVD: input and database-aware validation.
+- PHCD: authorized atomic client-package installation/update and UI.
+- PHJT: HMAC JWT creation, verification, algorithm choice and key rotation.
+- PHTR: translation provider requests and parsing.
+- PHAU: identity, verification, OAuth/OIDC providers and callbacks.
+- PHOP: image, video, ZIP and text processing.
+- PHAI: AI providers, clustering, MCP and guarded remote bridge.
+- PHAP: compact REST APIs, validation, auth, resources and responses.
+- PHUI: registered reusable UI elements, sections, layouts and pages.
+- PHPA: payment adapters, capabilities, webhooks, refunds and couriers.
+- PHFY: ntfy topics, private subscriptions, VAPID and Web Push.
+- PHMO: request/trace IDs, JSON logs, health/readiness, metrics, alerts and dashboard.
+
+Exact signatures and counts are available from https://mystack-framework.github.io/docs/api.json.
+
+## Browser runtime rules
+
+PHJS is self-contained. It may offer behaviors familiar from other libraries, but it must not require Alpine, HTMX, React or Vue. Preserve one-time initialization, request deduplication, SPA document boundaries, touch/hover intent prefetch, destination CSS readiness, Service Worker behavior, accessibility, toast placement and cleanup lifecycles.
+
+Any runtime behavior update must be synchronized across `PHJS-min.php`, `PHJS.php`, `phjs.js`, `phjs.min.js` and directly related generated/runtime counterparts while keeping PHP interpolation equivalent in plain JavaScript builds.
+
+## Security and data boundaries
+
+- Use server-side authorization for protected behavior.
+- Use exact HTTP verbs and CSRF protection for state changes.
+- Trust forwarded IP headers only after explicit direct-proxy validation.
+- Use prepared PHDB helpers or placeholder arrays; never interpolate untrusted SQL.
+- PHLS is local single-server state, not a distributed database.
+- Keep PHRO, JWT, encryption, OAuth, payment, mail, notification and VAPID secrets separate.
+- Keep debug errors and debug UIs disabled in production.
+- OAuth must retain state/PKCE/nonce validation; TOTP must retain confirmation, replay protection and single-use recovery.
+- Verify signed payment webhooks and make fulfillment idempotent.
+- Keep AI remote access allowlisted, TLS-verified, timeout-bounded and protected against SSRF.
+
+## CLI verification
+
+Common read-only or verification commands:
+
+- `php mystack help`
+- `php mystack list`
+- `php mystack route:list`
+- `php mystack doctor`
+- `php mystack audit`
+- `php mystack smoke`
+- `php mystack docs:build`
+- `php mystack docs:check`
+- `php mystack update --check`
+
+`php mystack` is the universal fallback. Direct `mystack` uses provided Unix/Windows launchers or an explicitly installed user shim. Destructive commands retain confirmation gates.
+
+## Official VS Code extension
+
+Repository: https://github.com/mystack-framework/mystack-extension
+
+The MyStack Framework Helper provides source-derived PHP stubs, thousands of snippets, framework discovery, diagnostics and user-triggered CLI commands. It must preserve:
+
+- workspace-trust enforcement before writes or CLI execution;
+- traversal-safe relative stub paths;
+- atomic generated-stub installation;
+- no hidden telemetry, command execution or network activity;
+- cross-platform behavior and `php mystack` fallback;
+- package, JavaScript, PHP stub, snippets and VSIX validation.
+
+## Official website
+
+Website: https://mystack-framework.github.io
+
+The website reveals the public MyStack experience and exposes:
+
+- premium responsive framework overview;
+- searchable library catalog;
+- source-generated API portal;
+- machine-readable `docs/api.json` and `docs/manifest.json`;
+- `llms.txt` and `llms-full.txt` for AI discovery;
+- framework and official extension links.
+
+## Operational limits
+
+Source checks can prove syntax and deterministic local behavior. They cannot prove hosting-specific OpenSSL/proxy modules, live OAuth/payment credentials, provider approval, browser push delivery, DNS/CDN behavior or production scalability without environment-specific tests. Avoid universal “100% working” claims.
+
+## Contribution routing
+
+- Framework/runtime/API/PHJS/CLI: https://github.com/mystack-framework/mystack
+- Extension/stubs/snippets/VSIX: https://github.com/mystack-framework/mystack-extension
+- Website/organization profile/community metadata: the organization `.github` repository
+- Vulnerabilities: use the affected repository's private security-reporting surface when available; never disclose secrets or an unpatched exploit publicly.
