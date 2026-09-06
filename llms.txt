@@ -19,6 +19,7 @@
 - Framework runtime does not require Composer, NPM, React, Vue, Alpine or HTMX.
 - `src/js/PHJS-min.php` is the canonical self-contained browser runtime source.
 - Public framework APIs must be verified from current source or `docs/api.json`; never invent signatures.
+- Full manuals: `MANUAL_EN.md` and `MANUAL_BN.md` in the framework repository; compact organization editions live in this repository.
 - `app/` and `component/` are intentionally flat in MyStack applications.
 - Use framework path/import APIs; never hardcode a domain, document root or project folder.
 - Owner and lead maintainer: Sakibur Rahman (`sakibweb`).

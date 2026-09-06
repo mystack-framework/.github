@@ -18,7 +18,7 @@ The public may copy and modify the framework under its license, but unofficial f
 When facts conflict, use:
 
 1. Current executable framework source in `library/`, canonical `src/js/PHJS-min.php` and the root `mystack` CLI.
-2. The framework repository's current `AGENTS.md` and source-generated `docs/api.json`.
+2. The framework repository's current `AGENTS.md`, full manuals (`MANUAL_EN.md`, `MANUAL_BN.md`) and source-generated `docs/api.json`.
 3. Current source in the official `mystack-extension` repository.
 4. The official website and generated AI references.
 5. Organization-profile documentation.
@@ -40,7 +40,7 @@ MyStack is a zero-Composer PHP framework with a self-contained frontend runtime.
 - `src/js/PHJS-min.php` as canonical browser runtime;
 - `src/cache/css`, `src/cache/js`, `src/cache/php` for named generated builds;
 - `.mystack/` for private local state and logs;
-- `mystack`/`mystack.cmd` for the cross-platform CLI.
+- `mystack`, `mystack.cmd` and `mystack.sh` for the cross-platform CLI (the `.sh` launcher invokes `php` directly, so it works where the executable bit is unavailable);
 
 Portable path rules:
 
@@ -54,7 +54,7 @@ Portable path rules:
 - DIR / Importer: portable path, URL, content and import resolution.
 - PHDE: debug state, error handling, memory limits and debug API Bar.
 - PHRO: routing, metadata, middleware, CSRF, guard, WAF, proxy/IP logic, tracking, sitemap/robots/manifest and asset routes.
-- PHOB: browser/device capability and identity helpers.
+- PHOB: bridge to the optional `phob` code-protection extension (capability, protected build, license-bound loading, device ID).
 - PHEV: WebSocket, SSE, StreamUI, events and broadcasts.
 - PHEM: native SMTP, IMAP and POP3 mail.
 - PHML: markup DSL, layouts, partials, blocks and composition.

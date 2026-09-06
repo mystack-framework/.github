@@ -1,189 +1,169 @@
-# MyStack ফ্রেমওয়ার্ক - পূর্ণাঙ্গ ইউজার ম্যানুয়াল
+# MyStack ফ্রেমওয়ার্ক — অর্গানাইজেশন ম্যানুয়াল (বাংলা)
 
-**MyStack**-এর অফিসিয়াল ডকুমেন্টেশনে আপনাকে স্বাগতম! এটি একটি জিরো-ডিপেন্ডেন্সি, সিঙ্গেল-ক্লাস ওরিয়েন্টেড পিএইচপি ফ্রেমওয়ার্ক। এই ম্যানুয়ালটি মানুষের পাশাপাশি এআই (AI) অ্যাসিস্ট্যান্টদের জন্য একটি পূর্ণাঙ্গ গাইডলাইন হিসেবে তৈরি করা হয়েছে, যাতে তারা এই ইকোসিস্টেমটি সম্পূর্ণভাবে বুঝতে ও ব্যবহার করতে পারে।
+মানুষ ও AI অ্যাসিস্ট্যান্টদের জন্য একটি সংক্ষিপ্ত, যাচাই-করা পরিচিতি। অথোরিটেটিভ পূর্ণাঙ্গ রেফারেন্স হলো ফ্রেমওয়ার্ক রিপোর ফুল ম্যানুয়াল: **[MANUAL_EN.md](https://github.com/mystack-framework/mystack/blob/main/MANUAL_EN.md)** ও **[MANUAL_BN.md](https://github.com/mystack-framework/mystack/blob/main/MANUAL_BN.md)**, আর প্রতিটি public signature মেশিন-ইনডেক্সড আছে **[mystack-framework.github.io](https://mystack-framework.github.io)**-তে।
 
 ---
 
 ## সূচিপত্র
 1. [পরিচিতি ও আর্কিটেকচার](#1-পরিচিতি-ও-আর্কিটেকচার)
-2. [কমান্ড-লাইন টুল (`mystack`)](#2-কমান্ড-লাইন-টুল-mystack)
-3. [রাউটিং এবং সিকিউরিটি (`PHRO`)](#3-রাউটিং-এবং-সিকিউরিটি-phro)
-4. [ডাটাবেজ এবং ওআরএম (`PHDB`)](#4-ডাটাবেজ-এবং-ওআরএম-phdb)
-5. [ইউজার ইন্টারফেস (`PHUI` ও `PHML`)](#5-ইউজার-ইন্টারফেস-phui-ও-phml)
-6. [সিএসএস জেনারেটর (`PHCS`)](#6-সিএসএস-জেনারেটর-phcs)
-7. [জাভাস্ক্রিপ্ট ব্রিজ (`PHJS`)](#7-জাভাস্ক্রিপ্ট-ব্রিজ-phjs)
-8. [পেমেন্ট আর্কিটেকচার (`PHPA`)](#8-পেমেন্ট-আর্কিটেকচার-phpa)
-9. [অন্যান্য কোর লাইব্রেরি (`PHEM`, `PHAU`, `PHEV`)](#9-অন্যান্য-কোর-লাইব্রেরি)
+2. [CLI টুল (`mystack`)](#2-cli-টুল-mystack)
+3. [রাউটিং ও সিকিউরিটি (`PHRO`)](#3-রাউটিং-ও-সিকিউরিটি-phro)
+4. [ডেটাবেস ও স্টেট (`PHDB`, `PHLS`)](#4-ডেটাবেস-ও-স্টেট-phdb-phls)
+5. [ইউজার ইন্টারফেস (`PHUI`, `PHML`, `PHJC`)](#5-ইউজার-ইন্টারফেস-phui-phml-phjc)
+6. [CSS ইঞ্জিন (`PHCS`)](#6-css-ইঞ্জিন-phcs)
+7. [ব্রাউজার রানটাইম (`PHJS`)](#7-ব্রাউজার-রানটাইম-phjs)
+8. [পেমেন্ট ও কোরিয়ার (`PHPA`)](#8-পেমেন্ট-ও-কোরিয়ার-phpa)
+9. [অন্যান্য কোর লাইব্রেরি](#9-অন্যান্য-কোর-লাইব্রেরি)
 
 ---
 
 ## 1. পরিচিতি ও আর্কিটেকচার
-MyStack কোনো থার্ড-পার্টি প্যাকেজের (যেমন: Composer বা NPM) উপর নির্ভরশীল নয়। এটি ফাইল ইম্পোর্ট করার জন্য নিজস্ব ডাইনামিক ইম্পোর্টার ব্যবহার করে।
+
+MyStack একটি zero-Composer, zero-NPM PHP অ্যাপ্লিকেশন ফ্রেমওয়ার্ক: ত্রিশটি লাইব্রেরি প্লাস একটি লোডার, Apache/LiteSpeed হোস্টিংয়ে ডোমেইন রুট বা যেকোনো সাবফোল্ডারে চলে। এটি versionless rolling `main` ব্রাঞ্চ অনুসরণ করে।
 
 ### ডিরেক্টরি স্ট্রাকচার
-- **`/library/`**: ফ্রেমওয়ার্কের মূল কম্পোনেন্টগুলো এখানে থাকে (এগুলো পরিবর্তন করা নিষেধ)।
-- **`/app/`**: সমস্ত ব্যাকএন্ড লজিক (Controllers, Models, Middleware) এখানে থাকে। এখানে কোনো সাব-ফোল্ডার তৈরি করা যাবে না।
-- **`/component/`**: ফ্রন্টএন্ড UI এলিমেন্ট এবং ভিউগুলো (Views) এখানে থাকে। এখানে কোনো সাব-ফোল্ডার তৈরি করা যাবে না।
-- **`/src/`**: স্ট্যাটিক ফাইল যেমন JS, CSS এবং ক্যাশ ফাইল এখানে থাকে।
+- **`/library/`** — ফ্রেমওয়ার্ক নিজে (framework-level কাজ ছাড়া পরিবর্তন নয়)।
+- **`/app/`** — ব্যাকএন্ড লজিক: controller, model, middleware। শুধু flat ফাইল, সাবডিরেক্টরি নয়।
+- **`/component/`** — ভিউ ও UI কম্পোনেন্ট। শুধু flat ফাইল, সাবডিরেক্টরি নয়।
+- **`/src/`** — PHJS/SW সোর্স ও `src/cache/{css,js,php}`-এ নামকরণ করা compiled cache।
+- **`.mystack/`** — প্রাইভেট runtime state ও log; কখনো public বা commit নয়।
 
-### ডাইনামিক ইম্পোর্টার
-সাধারণ `require` বা `include` ব্যবহার না করে গ্লোবাল `import()` ফাংশনটি ব্যবহার করতে হবে।
+### ডাইনামিক ইমপোর্টার
+ছড়িয়ে থাকা `require`/`include`-এর বদলে typed key দিয়ে global `import()` ব্যবহার করুন:
 ```php
-// একটি ব্যাকএন্ড কন্ট্রোলার ইম্পোর্ট করতে
 import('app:UserController');
-
-// একটি ফ্রন্টএন্ড ভিউ ইম্পোর্ট করতে
-import('component:dashboard');
+import('component:HomeView', 'js:custom.js');
 ```
+Path resolve হয় `DIR::path()` / `DIR::link()` দিয়ে, project namespace `PHCO::path()` / `PHCO::pre()` দিয়ে — hosting path হারকোড করা যাবে না। ফ্রেমওয়ারক `.env` parse করে না এবং `APP_ENV`/`APP_DEBUG`-এ নির্ভরশীল নয়; runtime আচরণ `PHDE::debug(true|false)`-এর মতো API দিয়ে নিয়ন্ত্রিত।
 
 ---
 
-## 2. কমান্ড-লাইন টুল (`mystack`)
-`mystack` CLI টুল ব্যবহার করে খুব সহজেই কোড জেনারেট, সার্ভার স্টার্ট এবং কোড স্ট্রাকচার ফিক্স করা যায়।
+## 2. CLI টুল (`mystack`)
 
-### ব্যবহারের উদাহরণ:
-- **সার্ভার স্টার্ট করতে**: `php mystack serve 8000`
-- **স্টার্টার ডেমো জেনারেট করতে**: `php mystack get:started`
-- **কন্ট্রোলার তৈরি করতে**: `php mystack make:controller User`
-- **মডেল তৈরি করতে**: `php mystack make:model Product`
-- **কম্পোনেন্ট তৈরি করতে**: `php mystack make:component Alert`
-- **কোড ফিক্স করতে**: `php mystack doctor` (এটি স্বয়ংক্রিয়ভাবে সিনট্যাক্স, স্পেস এবং পারমিশন ঠিক করে দেয়)।
+৮৪-কমান্ডের console kernel: scaffolding, inspection, queue, scheduler, migration, health, quality gate আর self-updater।
+
+```text
+php mystack serve 8000              # ডেভ সার্ভার (validated port)
+php mystack make:crud Product       # controller + model + view + routes
+php mystack doctor                  # read-only structure/syntax/permission স্ক্যান
+php mystack smoke                   # ৬৪টি ফ্রেমওয়ার্ক রেগ্রেশন চেক
+php mystack audit                   # প্রোডাকশন-মুখী রিভিউ
+php mystack route:list              # app execute না করে route ইন্সপেকশন
+php mystack update --check          # অফিসিয়াল main-এর সাথে byte-exact diff
+```
+
+`php mystack` সবসময় চলে; সরাসরি `mystack` চলে `mystack.cmd` (Windows) বা shebang/`mystack.sh` (Unix/macOS) দিয়ে। Application command আবিষ্কার হয় flat `app/*Command.php` ফাইলের source token পড়ে — discovery-তে কোনো application code execute হয় না।
 
 ---
 
-## 3. রাউটিং এবং সিকিউরিটি (`PHRO`)
-`PHRO` হলো একটি শক্তিশালী রাউটার, যাতে বিল্ট-ইন WAF (Web Application Firewall) রয়েছে।
+## 3. রাউটিং ও সিকিউরিটি (`PHRO`)
 
-### সাধারণ রাউটিং
+Fluent router — middleware, group, named route, cache header, sitemap/robots/manifest আর লেয়ার্ড request guard সহ।
+
 ```php
-PHRO::get('/', [HomeController::class, 'index']);
-PHRO::post('/submit', [FormController::class, 'save']);
-```
-
-### মিডলওয়্যার এবং সিকিউরিটি
-```php
-// মিডলওয়্যার প্রয়োগ করতে
-PHRO::add('GET', '/dashboard', [DashboardController::class, 'view'], ['AuthMiddleware']);
-
-// বিল্ট-ইন ফায়ারওয়াল চালু করতে
 PHRO::guard();
+PHRO::key('replace-with-a-long-secret', false);
+
+PHRO::post('/orders', [OrderController::class, 'store'])
+    ->name('orders.store')
+    ->middleware(AuthMiddleware::requireRole(['admin']))
+    ->header('Cache-Control', 'no-store, private')
+    ->disallow();
 ```
+
+Guard-এর আড়ালে দশটি shield চলে (content-type, SQLi, XSS, rate limit, attempt lockout, upload (finfo MIME), header inspection, honeypot, open redirect, CSRF)। Session হার্ডেনড; forwarded header কেবল `trustProxies()` CIDR যাচাইের পর trust পায়। State-changing ফর্মে `PHRO::csrfField()`, ইনপুটে `PHRO::gatherRequestData()`।
 
 ---
 
-## 4. ডাটাবেজ এবং ওআরএম (`PHDB`)
-`PHDB` প্রিপেয়ার্ড স্টেটমেন্ট ব্যবহার করে, যা যেকোনো ধরনের SQL injection থেকে ডাটাবেজকে নিরাপদ রাখে।
+## 4. ডেটাবেস ও স্টেট (`PHDB`, `PHLS`)
 
-### কনফিগারেশন (`index.php` বা `.env` ফাইলে)
+`PHDB` prepared-statement-প্রথম নীতিতে: প্রতিটি identifier allowlist পাস করে, প্রতিটি value bind হয়।
+
 ```php
 PHDB::$host = 'localhost';
-PHDB::$username = 'root';
+PHDB::$username = 'app';
 PHDB::$password = 'secret';
 PHDB::$dbname = 'mystack_db';
+
+$id   = PHDB::insert('users', ['name' => 'John', 'email' => 'john@example.com']);
+$row  = PHDB::find('users', $id);
+$rows = PHDB::select('users', '*', ['status' => 'active'], 50);
+PHDB::update('users', ['status' => 'inactive'], ['id' => $id]);
 ```
 
-### ব্যবহারের উদাহরণ
-```php
-// ডাটা সিলেক্ট করা
-$users = PHDB::query("SELECT * FROM users WHERE status = ?", ['active']);
-
-// নতুন ডাটা ইনসার্ট করা
-$userId = PHDB::query("INSERT INTO users (name, email) VALUES (?, ?)", ['John', 'john@example.com']);
-
-// ডাটা আপডেট করা
-PHDB::query("UPDATE users SET status = ? WHERE id = ?", ['inactive', 1]);
-```
+Raw SQL যায় `PHDB::query()`/`fast()`-এ `?` placeholder আলাদা parameter array সহ; `fast()` unbuffered stream করে। `PHDB::$driver` দিয়ে `sqlite`/`pgsql` opt-in করা যায় (mysqli ডিফল্ট, অক্ষত)। `PHLS` — TTL cache, counter, rate limit, tag ও lock-এর জন্য অ্যাটমিক WAL-mode SQLite লোকাল স্টোর।
 
 ---
 
-## 5. ইউজার ইন্টারফেস (`PHUI` ও `PHML`)
-MyStack-এ Blade বা Twig ব্যবহার করা নিষেধ। রিউজেবল কম্পোনেন্ট তৈরি করতে `PHUI` ব্যবহার করতে হবে।
+## 5. ইউজার ইন্টারফেস (`PHUI`, `PHML`, `PHJC`)
 
-### `PHUI`-এর ব্যবহার
-`/component/` ফোল্ডারে UI কম্পোনেন্ট তৈরি করে তা সহজেই রেন্ডার করা যায়:
+Blade নেই, Twig নেই, বাইরের কম্পোনেন্ট লাইব্রেরি নেই। `PHUI` — ৩,৫০০+ এন্ট্রির থিম-অ্যাওয়্যার রেজিস্ট্রি, তিনটি সমতুল্য render পাথ:
+
 ```php
-// একটি বাটন কম্পোনেন্ট রেন্ডার করা
-echo PHUI::ui('html:button', [
-    'text' => 'Click Me',
-    'class' => 'bg-blue-500 text-white p-2 rounded'
-]);
+echo PHUI::ui('ui:button-primary', ['slot' => 'Click Me', 'class' => 'bg-blue-500 text-white p-2 rounded']);
+```
+```blade
+@component('ui:button-primary')Click Me@endcomponent
+<x-ui-button-primary>Click Me</x-ui-button-primary>
 ```
 
-### `PHML` (PHP Markup Language)-এর ব্যবহার
-বিশৃঙ্খল HTML কনক্যাটেনেশন এড়িয়ে সুন্দর DSL সিনট্যাক্সে HTML লিখতে `phml()` ব্যবহার করা হয়।
-```php
-echo phml(<<<DSL
-div {
-    class: "container mx-auto";
-    h1 {
-        class: "text-2xl font-bold";
-        "Welcome to MyStack";
-    }
-}
-DSL);
-```
+`PHML` — markup DSL (`phml()`), `PHJC` — Blade-স্টাইল view compiler, auto-escaping `{{ }}` সহ। Untrusted text অবশ্যই escape করুন; raw পাথ explicit ও guarded।
 
 ---
 
-## 6. সিএসএস জেনারেটর (`PHCS`)
-MyStack `PHCS` ব্যবহার করে অন-দ্য-ফ্লাই (রিয়েলটাইম) টেইলউইন্ডের মতো ইউটিলিটি CSS জেনারেট করে।
+## 6. CSS ইঞ্জিন (`PHCS`)
 
-### ব্যবহার
-যেকোনো কম্পোনেন্টে সরাসরি টেইলউইন্ড ইউটিলিটি ক্লাস লিখলেই কাজ হবে।
+PHP-native Tailwind-স্টাইল utility প্রসেসিং — Node নেই, build step নেই। utility class লিখলেই `PHML::init()` per-route CSS cache বানায়; responsive/state/dark variant আর arbitrary `[prop:value]` fallback সাপোর্টেড।
+
 ```html
 <div class="bg-red-500 hover:bg-red-700 text-white font-bold py-2 px-4 rounded">
     Dynamic CSS Button
 </div>
 ```
-`PHCS` স্বয়ংক্রিয়ভাবে `bg-red-500` পার্স করে পেজের হেডারে সঠিক CSS বসিয়ে দেবে, এর জন্য কোনো Node.js বা বিল্ড স্টেপের প্রয়োজন নেই।
 
 ---
 
-## 7. জাভাস্ক্রিপ্ট ব্রিজ (`PHJS`)
-`PHJS` ন্যাচারাল ল্যাঙ্গুয়েজ প্রসেসিং (NLP) ব্যবহার করে খুব সহজে জাভাস্ক্রিপ্ট জেনারেট করে এবং এটি Alpine.js ও HTMX সাপোর্ট করে।
+## 7. ব্রাউজার রানটাইম (`PHJS`)
 
-### ব্যবহারের উদাহরণ
+PHJS self-contained: declarative HTML action, state, components, SPA navigation, prefetch, offline queue, keymap, toast, accessibility আর Web Push — Alpine, HTMX, React বা Vue লাগে না। Compatibility helper মিল সিনট্যাক্স চেনে, কিন্তু PHJS-native আচরণই emit করে।
+
 ```html
-<!-- সাধারণ NLP ম্যাপিং -->
-<button @click="<?= phjs('toast "Saved successfully!"') ?>">Save</button>
-
-<!-- কমপ্লেক্স DOM ইন্টারঅ্যাকশন -->
-<button @click="<?= phjs('hide #modal then show #successMessage') ?>">Confirm</button>
+<button x-on:click="toast 'Saved successfully!'">Save</button>
+<button x-on:click="hide #modal; show #successMessage">Confirm</button>
 ```
 
+PHP থেকে: `PHJS::gen()`, typed builder (`expr`, `object`, `module`) আর `app*()` emitter। Canonical source `src/js/PHJS-min.php`; smoke টেস্ট সব বিল্ডের sync যাচাই করে — PHP↔JS injection equivalence সহ।
+
 ---
 
-## 8. পেমেন্ট আর্কিটেকচার (`PHPA`)
-`PHPA` হলো একটি বিশাল পেমেন্ট গেটওয়ে লাইব্রেরি, যা ৩০টিরও বেশি পেমেন্ট গেটওয়ে সাপোর্ট করে।
+## 8. পেমেন্ট ও কোরিয়ার (`PHPA`)
 
-### সাধারণ কনফিগারেশন
+Capability-checked facade — ২৩টি gateway adapter (১৭টি সম্পূর্ণ কার্যকর: Stripe, PayPal, Razorpay, Square, Adyen, Mollie, crypto rails, bKash, Nagad, SSLCommerz, Aamarpay, SurjoPay…) আর ২০টি courier profile (১০ বাংলাদেশি + ১০ আন্তর্জাতিক)।
+
 ```php
-// Stripe কনফিগারেশন
-PHPA::stripe()->setKeys('pk_test_123', 'sk_test_123');
-
-// চার্জ করা
-$response = PHPA::stripe()->charge(50.00, 'USD', 'ORDER_001');
-
-if ($response['success']) {
-    echo "Payment successful! Transaction ID: " . $response['transaction_id'];
+$capability = PHPA::gatewayCapabilities('bkash');   // কল করার আগে যাচাই
+$payment = PHPA::bkash()->setKeys(...)->sandbox(true)->charge(500.00, 'BDT', 'ORDER_001');
+if (!empty($payment['success'])) {
+    $verified = PHPA::bkash()->verify($payment['transaction_id']);
 }
 ```
 
-### সাপোর্টেড গেটওয়ে (কয়েকটি)
-- **ইন্টারন্যাশনাল**: Stripe, Paypal, Razorpay, Braintree
-- **বাংলাদেশ (BD)**: Bkash, Nagad, SSLCommerz, Aamarpay
-- **ক্রিপ্টো (Crypto)**: Binance, Coinbase, Coinpayments
+Webhook signature যাচাই করুন, fulfillment idempotent রাখুন, আর configured adapter-কে "integration-ready" বলুন — live merchant approval-এর প্রমাণ নয়।
 
 ---
 
 ## 9. অন্যান্য কোর লাইব্রেরি
-- **`PHAU` (অথেনটিকেশন)**: সুরক্ষিত লগইন, সেশন এবং রেজিস্ট্রেশন ম্যানেজ করে।
-- **`PHEM` (ইমেইল)**: ইমেইল পাঠানোর জন্য শক্তিশালী লাইব্রেরি (SMTP/IMAP/POP3)।
-    ```php
-    PHEM::smtp('smtp.example.com', 465, 'ssl');
-    PHEM::smtpLogin('user@example.com', 'password');
-    ```
-- **`PHEV` (ইভেন্টস/ওয়েবসকেটস)**: রিয়েলটাইম ডাটা স্ট্রিমিং এবং সকেট কানেকশন পরিচালনা করে।
+
+- **`PHAU`** — identity, verification flow আর state/PKCE, DNS-pinned token exchange সহ ২৪-মোড OAuth/OIDC ম্যাট্রিক্স।
+- **`PHTP`** — enrollment confirmation, replay প্রতিরোধ, bcrypt single-use recovery code সহ পূর্ণ TOTP/HOTP লাইফসাইকেল।
+- **`PHJT` / `PHED`** — HMAC JWT; versioned AES-GCM authenticated encryption।
+- **`PHEM`** — native SMTP/IMAP/POP3, retry/backoff সহ queue bridge।
+- **`PHEV`** — WebSocket সার্ভার (CLI-supervised), SSE, StreamUI।
+- **`PHFY`** — ntfy public/private নোটিফিকেশন আর self-contained VAPID Web Push।
+- **`PHAI`** — multi-provider AI cluster এবং MCP সার্ভার (tools, prompts, resources)।
+- **`PHMO` / `PHDE`** — trace ID, structured log, health/ready, metrics; debug gating।
+- **`PHAP`, `PHRQ`, `PHVD`, `PHSE`, `PHCO`, `PHQR`, `PHOP`, `PHCD`, `PHTM`, `PHOB`** — compact REST API, HTTP client/CORS/CSP, ১২০+ validation rule, সেশন, secure কুকি, QR, মিডিয়া, প্যাকেজ ইনস্টল, সময়, কোড-প্রোটেকশন ব্রিজ।
 
 ---
-**ম্যানুয়ালের সমাপ্তি** - *MyStack-এর সাথে দ্রুতগামী, নিরাপদ এবং শক্তিশালী অ্যাপ্লিকেশন তৈরি করতে থাকুন!*
+
+**অর্গানাইজেশন ম্যানুয়াল সমাপ্ত।** পূর্ণাঙ্গ ২০-অধ্যায়ের ম্যানুয়াল: [ইংরেজি](https://github.com/mystack-framework/mystack/blob/main/MANUAL_EN.md) · [বাংলা](https://github.com/mystack-framework/mystack/blob/main/MANUAL_BN.md)। API-র সত্য executable source-তে; এই ম্যানুয়াল কখনো সেটাকে override করে না।

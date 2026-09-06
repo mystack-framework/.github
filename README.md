@@ -14,9 +14,11 @@ MyStack follows the rolling official `main` branch and has no fixed framework ve
 
 ## Repository contents
 
-- `profile/README.md` — public organization profile shown on GitHub
+- `profile/README.md` — public organization profile shown on GitHub (English default)
+- `profile/README_EN.md`, `profile/README_BN.md` — explicitly named English and Bangla profile editions
 - `AGENTS.md` — AI/agent ecosystem contract
 - `ECOSYSTEM.md` — authoritative framework, extension and website map
+- `MANUAL_EN.md`, `MANUAL_BN.md` — organization manuals (English and Bangla); `MANUAL.md` redirects to `MANUAL_EN.md`
 - `CONTRIBUTING.md`, `SUPPORT.md`, `SECURITY.md`, `CODE_OF_CONDUCT.md`, `GOVERNANCE.md` — organization-wide collaboration policy
 - `.github/` — default issue forms, pull-request template and ownership rules
 - `llms.txt`, `llms-full.txt` — compact and extended AI discovery references

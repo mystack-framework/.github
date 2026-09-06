@@ -5,7 +5,7 @@ This repository describes the public MyStack organization. It does not define fr
 ## Source-of-truth order
 
 1. Current executable source in [`mystack-framework/mystack`](https://github.com/mystack-framework/mystack), especially `library/`, canonical `src/js/PHJS-min.php` and the root `mystack` CLI.
-2. The framework repository's current `AGENTS.md`, `README.md`, `MANUAL_BN.md`, `docs/api.json`, `llms.txt` and `llms-full.txt`.
+2. The framework repository's current `AGENTS.md`, `README.md`, `MANUAL_EN.md`, `MANUAL_BN.md`, `docs/api.json`, `llms.txt` and `llms-full.txt`.
 3. Current extension source in [`mystack-framework/mystack-extension`](https://github.com/mystack-framework/mystack-extension).
 4. The official website at [`mystack-framework.github.io`](https://mystack-framework.github.io).
 5. This organization-profile repository.
@@ -45,7 +45,7 @@ The extension's package version is independent marketplace metadata and is not a
 
 ## Organization-profile rules
 
-- Keep `profile/README.md`, `README.md`, `ECOSYSTEM.md`, `llms.txt` and `llms-full.txt` consistent.
+- Keep `profile/README.md`, `profile/README_EN.md`, `profile/README_BN.md`, `README.md`, `MANUAL_EN.md`, `MANUAL_BN.md`, `ECOSYSTEM.md`, `llms.txt` and `llms-full.txt` consistent.
 - Link to source-derived documentation instead of duplicating mutable API signatures here.
 - Use UTF-8, accessible Markdown, descriptive links and accurate alt text.
 - Do not describe an application/demo project; this repository is only about the MyStack ecosystem.

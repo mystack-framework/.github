@@ -10,6 +10,7 @@
 - AI references: <https://mystack-framework.github.io/llms.txt> and <https://mystack-framework.github.io/llms-full.txt>
 - Release model: rolling official `main`; no fixed framework version
 - Runtime model: zero-Composer PHP framework with a self-contained PHJS browser layer
+- Full manuals: `MANUAL_EN.md` and `MANUAL_BN.md` in the framework repository; compact organization editions in this repository
 
 The current framework contains thirty focused libraries plus the loader/path layer:
 
@@ -18,7 +19,7 @@ The current framework contains thirty focused libraries plus the loader/path lay
 | `DIR` / `Importer` | Portable filesystem/URL resolution and dynamic imports |
 | `PHDE` | Debug state, error handling and debug API Bar |
 | `PHRO` | Routing, middleware, guard, WAF, proxies, tracking and metadata routes |
-| `PHOB` | Browser/device capability and identity helpers |
+| `PHOB` | Bridge to the optional `phob` code-protection extension |
 | `PHEV` | WebSocket, SSE, StreamUI and events |
 | `PHEM` | Native SMTP, IMAP and POP3 mail |
 | `PHML` | Markup, layouts, partials and composition |
